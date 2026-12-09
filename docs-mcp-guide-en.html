@@ -3,13 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MCP Usage Guide: Let an AI Assistant Do RO Design - ROFilter</title>
-<meta name="description" content="How to use the ROFilter MCP server: the five tools, six copy-ready prompts, what to include in a question, troubleshooting, and the optional Agent Skills pack.">
+<title>MCP Usage Guide: Let an AI Assistant Do RO Membrane System Design - ROFilter</title>
+<meta name="description" content="How to use the ROFilter MCP server: the six tools, six copy-ready prompts, what to include in a question, troubleshooting, and the optional Agent Skills pack.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://rofilter.cn/static/docs/mcp-guide.en.html">
 <link rel="alternate" hreflang="zh-CN" href="https://rofilter.cn/static/docs/mcp-guide.html">
 <link rel="alternate" hreflang="en" href="https://rofilter.cn/static/docs/mcp-guide.en.html">
 <link rel="alternate" hreflang="x-default" href="https://rofilter.cn/static/docs/mcp-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ROFilter">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MCP Usage Guide: Let an AI Assistant Do RO Membrane System Design - ROFilter">
+<meta property="og:description" content="How to use the ROFilter MCP server: the six tools, six copy-ready prompts, what to include in a question, troubleshooting, and the optional Agent Skills pack.">
+<meta property="og:url" content="https://rofilter.cn/static/docs/mcp-guide.en.html">
+<meta property="og:image" content="https://rofilter.cn/static/img/og-cover.en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/static/img/logo-sm.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rofilter.cn/index.en.html"}, {"@type": "ListItem", "position": 2, "name": "MCP Usage Guide", "item": "https://rofilter.cn/static/docs/mcp-guide.en.html"}]}</script>
 <style>
   :root { --blue: #002f5d; --blue2: #2f7fc1; --bg: #f4f7f9; --border: #c9d8e6; }
   * { box-sizing: border-box; }
@@ -39,18 +51,24 @@
   .tip b { color: #9a6700; }
   .dl { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: 7px 16px; border-radius: 5px; font-size: 13px; font-weight: 600; }
   .dl:hover { background: var(--blue2); }
+  .config-guide { border: 2px solid var(--blue2); border-radius: 6px; background: linear-gradient(#f0f8ff, #e6f1fb); padding: 12px 16px 14px; margin: 10px 0 6px; }
+  .config-guide h3:first-child { margin-top: 0; }
+  h2.config-title { background: linear-gradient(#2f7fc1, #1a5e96); color: #fff; border-left: 4px solid #002f5d; }
   footer { margin-top: 40px; color: #889; font-size: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
   footer .beian-line { margin-top: 8px; }
   footer .beian-line a { color: #7b8a99; text-decoration: none; margin: 0 8px; white-space: nowrap; }
   footer .beian-line a:hover { color: var(--blue2); text-decoration: underline; }
   footer .beian-line .beian-ico { width: 18px; height: 20px; margin-right: 4px; vertical-align: -4px; display: inline-block; }
 </style>
+<link rel="stylesheet" href="/static/css/docs.css?v=2.0.0">
 </head>
 <body>
+<div class="doc-top"><div class="doc-top-in"><a class="doc-logo" href="/"><img src="/static/img/logo-mark.png" alt="ROFilter"><span><b>RO</b><i>Filter</i></span></a><nav class="doc-nav"><a href="/index.en.html" class="nav-home">Home</a><a href="/ro/">Design guide</a><a href="/brand/">Elements</a><a href="/tools.html">Toolbox</a><a href="/static/docs/help.en.html">Help</a><a href="/static/docs/mcp-guide.en.html" class="on">MCP guide</a></nav><div class="doc-actions"><a class="lang-sw" href="/static/docs/mcp-guide.html" hreflang="zh-CN">中文</a><a class="go-app" href="/app.html">Open app →</a></div></div></div>
+
 <div class="wrap">
 <header>
-  <h1>MCP Usage Guide: Let an AI Assistant Do RO Design</h1>
-  <p>For Doubao/Coze, Qwen, WorkBuddy, Claude, Cursor, Cherry Studio, TeleAgent, DeepSeek Harness and other MCP-capable clients · updated 2026-11-02 · npm package rofilter@2.1.5 · 742 elements from 8 manufacturers</p>
+  <h1>MCP Usage Guide: Let an AI Assistant Do RO Membrane System Design</h1>
+  <p>For Doubao/Coze, Qwen, WorkBuddy, Claude, Cursor, Cherry Studio, TeleAgent, DeepSeek Harness and other MCP-capable clients · updated 2026-11-05 · npm package rofilter@2.1.4 · 742 elements from 8 manufacturers · skill rev.4</p>
   <div class="lang"><a href="/static/docs/mcp-guide.html" hreflang="zh-CN">中文</a></div>
 </header>
 
@@ -59,22 +77,24 @@
 <table>
 <thead><tr><th>Platform</th><th>How</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td><b>Doubao / Coze</b></td><td>Plugins → Create → <b>MCP</b> → <b>npm</b>: package <code>rofilter</code>, command <code>rofilter-mcp</code></td><td>Coze runs it via <code>npx</code> automatically. If it reports "package validation failed", use local command instead: command <code>npx</code>, args <code>-y https://rofilter.cn/npm/rofilter/-/rofilter-2.1.5.tgz</code> (self-hosted tarball, no public npm needed)</td></tr>
+<tr><td><b>Doubao / Coze</b></td><td>Plugins → Create → <b>MCP</b> → <b>npm</b>: package <code>rofilter</code>, command <code>rofilter-mcp</code></td><td>Coze runs it via <code>npx</code> automatically. If it reports "package validation failed", use local command instead: command <code>npx</code>, args <code>-y https://rofilter.cn/npm/rofilter/-/rofilter-2.1.4.tgz</code> (self-hosted tarball, no public npm needed)</td></tr>
 <tr><td><b>Qwen</b></td><td>Qwen Code: add to <code>~/.qwen/settings.json</code>; Bailian / app orchestration: HTTP</td><td>stdio: <code>{"command":"npx","args":["-y","rofilter"]}</code> with <code>env.ROFILTER_TOKEN</code>; HTTP endpoint <code>https://rofilter.cn/mcp</code> + Bearer</td></tr>
 <tr><td><b>WorkBuddy</b></td><td>MCP servers → add custom MCP (stdio)</td><td>Command <code>npx</code>, args <code>-y rofilter</code>; remote-capable versions can use HTTP directly</td></tr>
 <tr><td><b>Claude Desktop / Code</b></td><td><code>claude_desktop_config.json</code> or <code>claude mcp add rofilter -- npx -y rofilter</code></td><td>Config JSON in section 7 below</td></tr>
 <tr><td><b>Cursor / Windsurf / Zed / Gemini CLI</b></td><td>Each client's <code>mcp.json</code> / <code>mcp_config.json</code> / <code>settings.json</code></td><td>Same <code>npx -y rofilter</code>, or direct HTTP</td></tr>
 <tr><td><b>DeepSeek Harness</b></td><td>Plugins panel → search or paste <code>rofilter</code> → Install → Enable</td><td>Bundle mounts automatically; see DEEPSEEK-HARNESS.md in the GitHub repo <code>szhuangzan/rofilter-mcp</code></td></tr>
+<tr><td><b>TeleAgent</b></td><td>TeleAgent Desktop → Settings → Tools / MCP → Add MCP server</td><td>Streamable HTTP: endpoint <code>https://rofilter.cn/mcp</code> + Bearer token; or stdio: command <code>npx</code>, args <code>-y rofilter</code>, env <code>ROFILTER_TOKEN</code></td></tr>
 </tbody></table>
 <div class="tip"><b>Doubao/Coze note:</b> when the npm import shows "package validation failed", prefer the "local command + tarball URL" method above (no public npm dependency). For the Skill route, upload <a href="/static/downloads/rofilter-mcp-skill-flat.zip" download>rofilter-mcp-skill-flat.zip</a> (SKILL.md at the zip root, matching Coze's extraction rules). Hosted tarballs: <a href="/npm/rofilter/index.json">/npm/rofilter/index.json</a>.</div>
 
-<h2>2. What the five tools can do</h2>
+<h2>2. What the six tools can do</h2>
 <table>
 <thead><tr><th>Tool</th><th>Capability</th><th>Typical use</th></tr></thead>
 <tbody>
 <tr><td><code>list_elements</code></td><td>Search by brand, series, keyword or applicable TDS; first 30 by default, paginate with <code>offset</code>+<code>limit</code>, or <code>all=true</code> to return everything</td><td>Selection, finding substitutes, screening by water quality</td></tr>
 <tr><td><code>get_element</code></td><td>Full parameters and operating limits of one element</td><td>Checking temperature ceiling, pH range, maximum pressure drop</td></tr>
 <tr><td><code>analyze_water</code></td><td>TDS, conductivity, osmotic pressure, LSI/CCPP, salt saturation</td><td>Deciding whether RO is viable, whether softening or antiscalant is needed</td></tr>
+<tr><td><code>analyze_scaling</code></td><td>Scaling-limited max recovery (with / without antiscalant), per-mineral check at design recovery, antiscalant dose, pH-adjustment gain</td><td>Setting the recovery ceiling; deciding on acid dosing or softening</td></tr>
 <tr><td><code>run_design</code></td><td>Multi-stage design: pressure, permeate quality, energy, per-stage flux</td><td>Design checking, energy comparison, array optimisation</td></tr>
 <tr><td><code>list_schemes</code></td><td>Industry configuration templates</td><td>A starting point when you have no array in mind</td></tr>
 </tbody></table>
@@ -86,7 +106,7 @@
 
 <div class="ask"><b>② Water assessment</b>What are the LSI and scaling risk for this water? Ca 40, Mg 20, Na 460, Cl 710, SO₄ 100, HCO₃ 150 mg/L, pH 7.5, 25 °C. Do I need softening or antiscalant?</div>
 
-<div class="ask"><b>③ Design calculation</b>ESPA2-LD, 30 pressure vessels × 6 elements, 75% recovery, 100 m³/h permeate. Calculate feed pressure, permeate TDS, energy and concentrate saturation, and tell me whether the configuration is sound.</div>
+<div class="ask"><b>③ Design calculation</b>Ovay OP5-10, 30 pressure vessels × 6 elements, 75% recovery, 100 m³/h permeate. Calculate feed pressure, permeate TDS, energy and concentrate saturation, and tell me whether the configuration is sound.</div>
 
 <div class="ask"><b>④ Multi-brand comparison</b>At the same water quality and duty, run Hydranautics, DuPont and Toray, then compare feed pressure, specific energy, average flux and concentrate LSI in a table and explain the differences.</div>
 
@@ -110,7 +130,7 @@
 <table>
 <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
 <tbody>
-<tr><td>The five tools do not appear</td><td>Client does not support remote HTTP MCP, or the config was not reloaded</td><td>Check the client version; restart it fully after editing config; the <code>?token=</code> form is an alternative</td></tr>
+<tr><td>The six tools do not appear</td><td>Client does not support remote HTTP MCP, or the config was not reloaded</td><td>Check the client version; restart it fully after editing config; the <code>?token=</code> form is an alternative</td></tr>
 <tr><td>401 / 403</td><td>Wrong or revoked token, or the <code>Bearer </code> prefix is missing</td><td>Regenerate in "Personal settings → MCP access" and copy the full token</td></tr>
 <tr><td>429 or "daily limit reached"</td><td>Daily quota exhausted</td><td>Resets on the next calendar day; contact the administrator for a higher limit</td></tr>
 <tr><td>"Token is bound to another IP"</td><td>A limited token allows one egress IP only</td><td>Regenerate after changing network, or ask for an unlimited token</td></tr>
@@ -132,13 +152,14 @@
 <tr><td>Contents</td><td><code>SKILL.md</code> main workflow; <code>references/water-quality.md</code> water and scaling assessment; <code>references/design-tuning.md</code> thresholds, tuning and regression case; <code>references/access.md</code> connection and troubleshooting</td></tr>
 <tr><td>Installation</td><td>Unzip and place the whole <code>rofilter-design</code> folder into your client's skills directory, then restart the client</td></tr>
 <tr><td>Token still required</td><td>The pack is the "how to use the tools" manual and <b>contains no token</b>; generate your own in the app</td></tr>
-<tr><td>Version</td><td>rev.3 · 2026-11-02 (library 742 elements / 8 manufacturers); updated when the library or tools change</td></tr>
+<tr><td>Version</td><td>rev.5 · 2026-12-09 (library 742 elements / 8 manufacturers); updated when the library or tools change</td></tr>
 <tr><td>Two layouts</td><td><a href="/static/downloads/rofilter-mcp-skill.zip" download>Standard</a> (rofilter-design/SKILL.md, for Claude Code etc.); <a href="/static/downloads/rofilter-mcp-skill-flat.zip" download>flat</a> (SKILL.md at zip root, for Coze/Doubao skill import)</td></tr>
 </tbody></table>
 <div class="tip"><b>No Agent Skills support?</b> Use the prompts in section 2 directly — the result is the same. The pack only fixes the workflow and thresholds so the assistant cannot skip steps.</div>
 
-<h2>7. stdio and HTTP config quick reference</h2>
-<h3>stdio (Claude Desktop / Cursor / Windsurf / Qwen Code, etc.)</h3>
+<h2 class="config-title">7. Configuration guide (quick reference)</h2>
+<div class="config-guide">
+<h3>stdio (Claude Desktop / Cursor / Windsurf / Qwen Code / TeleAgent, etc.)</h3>
 <pre>{
   "mcpServers": {
     "rofilter": {
@@ -148,19 +169,22 @@
     }
   }
 }</pre>
-<h3>Streamable HTTP (any HTTP-MCP client)</h3>
+<h3>Streamable HTTP (TeleAgent, any HTTP-MCP client)</h3>
 <pre>Endpoint: https://rofilter.cn/mcp
 Header:   Authorization: Bearer rfmcp_your-token</pre>
 <p>SSE-only platforms (Alibaba Cloud Bailian, etc.): <code>https://rofilter.cn/mcp/sse</code> — same tools, identical results.</p>
+</div>
 
 <h2>8. Scope</h2>
 <p>The API returns a design draft and a basis for comparison; it is not a commercial commitment with guaranteed performance values. For formal design, tendering and warranty calculations, rely on the latest datasheets, official software and contractual terms. Element parameters come from public technical literature and official design software and may change between vendor versions.</p>
 
 <footer>
-  <div>ROFilter — Reverse Osmosis System Design Assistant · Support admin@rofilter.cn</div>
+  <div>ROFilter — Reverse Osmosis Membrane System Design Assistant · Support admin@rofilter.cn</div>
   <div>Copyright © 2026-2028 ROFilter. All Rights Reserved.</div>
 <div class="beian-line"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><img src="/static/img/beian-icp.svg" alt="ICP filing icon" class="beian-ico beian-icp-ico">湘ICP备2026046279号-1</a><a class="beian-gongan" href="https://beian.mps.gov.cn/#/query/webSearch?code=43021102000428" target="_blank" rel="noreferrer"><img class="beian-ico" src="/static/img/beian-gongan.png" alt="Public security filing icon">湘公网安备43021102000428号</a></div>
 </footer>
 </div>
+<footer class="doc-foot"><div class="doc-foot-in"><div class="doc-foot-links"><a href="/index.en.html">Home</a><a href="/ro/">Design guide</a><a href="/brand/">Elements</a><a href="/tools.html">Toolbox</a><a href="/static/docs/help.en.html">Help</a><a href="/static/docs/mcp-guide.en.html">MCP guide</a><a href="mailto:admin@rofilter.cn">Contact</a></div><div class="doc-foot-note">ROFilter — Reverse Osmosis Membrane System Design Assistant · Support admin@rofilter.cn<br>Copyright © 2026–2028 ROFilter. All Rights Reserved.<div class="beian-line"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><img src="/static/img/beian-icp.svg" alt="ICP filing" class="beian-ico">湘ICP备2026046279号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=43021102000428" target="_blank" rel="noreferrer"><img class="beian-ico" src="/static/img/beian-gongan.png" alt="Public security filing">湘公网安备43021102000428号</a></div></div></div></footer>
+<script src="/static/js/langlink.js?v=2.0.0"></script>
 </body>
 </html>

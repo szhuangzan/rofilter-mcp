@@ -3,7 +3,7 @@
   "name": "io.github.szhuangzan/rofilter-mcp",
   "title": "ROFilter - RO Membrane System Design",
   "description": "Reverse-osmosis membrane system design: 742-element library, 8 brands, water & scaling analysis.",
-  "version": "2.1.7",
+  "version": "2.7.4",
   "websiteUrl": "https://rofilter.cn",
   "repository": {
     "url": "https://github.com/szhuangzan/rofilter-mcp",

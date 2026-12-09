@@ -3,12 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MCP 使用指南：让 AI 助手做反渗透设计 - ROFilter</title>
+<title>MCP 使用指南：让 AI 助手做反渗透膜系统设计 - ROFilter</title>
+<meta name="description" content="在 ROFilter 生成 MCP 令牌，让 Claude Desktop、Cursor、豆包、扣子、通义千问等 AI 助手直接查询膜元件、判断水质并运行反渗透膜系统设计计算。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://rofilter.cn/static/docs/mcp-guide.html">
 <link rel="alternate" hreflang="zh-CN" href="https://rofilter.cn/static/docs/mcp-guide.html">
 <link rel="alternate" hreflang="en" href="https://rofilter.cn/static/docs/mcp-guide.en.html">
 <link rel="alternate" hreflang="x-default" href="https://rofilter.cn/static/docs/mcp-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ROFilter">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="MCP 使用指南：让 AI 助手做反渗透膜系统设计 - ROFilter">
+<meta property="og:description" content="在 ROFilter 生成 MCP 令牌，让 Claude Desktop、Cursor、豆包、扣子、通义千问等 AI 助手直接查询膜元件、判断水质并运行反渗透膜系统设计计算。">
+<meta property="og:url" content="https://rofilter.cn/static/docs/mcp-guide.html">
+<meta property="og:image" content="https://rofilter.cn/static/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/static/img/logo-sm.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://rofilter.cn/"}, {"@type": "ListItem", "position": 2, "name": "MCP 使用指南", "item": "https://rofilter.cn/static/docs/mcp-guide.html"}]}</script>
 <style>
   :root { --blue: #002f5d; --blue2: #2f7fc1; --bg: #f4f7f9; --border: #c9d8e6; }
   * { box-sizing: border-box; }
@@ -38,18 +51,24 @@
   .tip b { color: #9a6700; }
   .dl { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: 7px 16px; border-radius: 5px; font-size: 13px; font-weight: 600; }
   .dl:hover { background: var(--blue2); }
+  .config-guide { border: 2px solid var(--blue2); border-radius: 6px; background: linear-gradient(#f0f8ff, #e6f1fb); padding: 12px 16px 14px; margin: 10px 0 6px; }
+  .config-guide h3:first-child { margin-top: 0; }
+  h2.config-title { background: linear-gradient(#2f7fc1, #1a5e96); color: #fff; border-left: 4px solid #002f5d; }
   footer { margin-top: 40px; color: #889; font-size: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
   footer .beian-line { margin-top: 8px; }
   footer .beian-line a { color: #7b8a99; text-decoration: none; margin: 0 8px; white-space: nowrap; }
   footer .beian-line a:hover { color: var(--blue2); text-decoration: underline; }
   footer .beian-line .beian-ico { width: 18px; height: 20px; margin-right: 4px; vertical-align: -4px; display: inline-block; }
 </style>
+<link rel="stylesheet" href="/static/css/docs.css?v=2.0.0">
 </head>
 <body>
+<div class="doc-top"><div class="doc-top-in"><a class="doc-logo" href="/"><img src="/static/img/logo-mark.png" alt="ROFilter"><span><b>RO</b><i>Filter</i></span></a><nav class="doc-nav"><a href="/" class="nav-home">首页</a><a href="/ro/">膜设计知识</a><a href="/brand/">膜品牌库</a><a href="/tools.html">工具库</a><a href="/static/docs/help.html">帮助文档</a><a href="/static/docs/mcp-guide.html" class="on">MCP 使用指南</a></nav><div class="doc-actions"><a class="lang-sw" href="/static/docs/mcp-guide.en.html" hreflang="en">EN</a><a class="go-app" href="/app.html">进入系统 →</a></div></div></div>
+
 <div class="wrap">
 <header>
-  <h1>MCP 使用指南：让 AI 助手做反渗透设计</h1>
-  <p>适用于豆包/扣子、通义千问、WorkBuddy、Claude、Cursor、Cherry Studio、TeleAgent、DeepSeek Harness 等支持 MCP 的客户端 · 更新于 2026-11-02 · npm 包 rofilter@2.1.5 · 元件库 742 支 / 8 家厂商 · 技能包 rev.3</p>
+  <h1>MCP 使用指南：让 AI 助手做反渗透膜系统设计</h1>
+  <p>适用于豆包/扣子、通义千问、WorkBuddy、Claude、Cursor、Cherry Studio、TeleAgent、DeepSeek Harness 等支持 MCP 的客户端 · 更新于 2026-11-05 · npm 包 rofilter@2.1.4 · 元件库 742 支 / 8 家厂商 · 技能包 rev.4</p>
   <div class="lang"><a href="/static/docs/mcp-guide.en.html" hreflang="en">EN</a></div>
 </header>
 
@@ -58,22 +77,24 @@
 <table>
 <thead><tr><th>平台</th><th>接入方式</th><th>配置要点</th></tr></thead>
 <tbody>
-<tr><td><b>豆包 / 扣子 Coze</b></td><td>插件 → 创建插件 → <b>MCP</b> → <b>npm</b>：包名 <code>rofilter</code>，命令 <code>rofilter-mcp</code></td><td>扣子会自动 <code>npx</code> 拉起；npm 插件包校验失败时改用「本地命令」方式：命令 <code>npx</code>，参数 <code>-y https://rofilter.cn/npm/rofilter/-/rofilter-2.1.5.tgz</code>（自托管 tarball，不走公网 npm）</td></tr>
+<tr><td><b>豆包 / 扣子 Coze</b></td><td>插件 → 创建插件 → <b>MCP</b> → <b>npm</b>：包名 <code>rofilter</code>，命令 <code>rofilter-mcp</code></td><td>扣子会自动 <code>npx</code> 拉起；npm 插件包校验失败时改用「本地命令」方式：命令 <code>npx</code>，参数 <code>-y https://rofilter.cn/npm/rofilter/-/rofilter-2.1.4.tgz</code>（自托管 tarball，不走公网 npm）</td></tr>
 <tr><td><b>通义千问（Qwen Code）</b></td><td><code>~/.qwen/settings.json</code> 里加 <code>mcpServers.rofilter = {command:"npx", args:["-y","rofilter"]}</code></td><td>需令牌时加 <code>env.ROFILTER_TOKEN</code>；应用编排/百炼平台只能 HTTP：端点 <code>https://rofilter.cn/mcp</code> + Bearer 头</td></tr>
 <tr><td><b>WorkBuddy</b></td><td>MCP 服务器设置 → 自定义 MCP：命令 <code>npx</code>，参数 <code>-y rofilter</code></td><td>支持远程 MCP 的版本可直接 HTTP 接入</td></tr>
 <tr><td><b>Claude Desktop / Code</b></td><td><code>claude_desktop_config.json</code> 或 <code>claude mcp add rofilter -- npx -y rofilter</code></td><td>配置 JSON 见下方第八节</td></tr>
 <tr><td><b>Cursor / Windsurf / Zed / Gemini CLI</b></td><td>各自的 <code>mcp.json</code> / <code>mcp_config.json</code> / <code>settings.json</code></td><td>同为 <code>npx -y rofilter</code>，或 HTTP 直连</td></tr>
 <tr><td><b>DeepSeek Harness</b></td><td>插件面板搜索/粘贴 <code>rofilter</code> 安装（配置组合包自动挂载）</td><td>详见 GitHub 仓库 <code>szhuangzan/rofilter-mcp</code> 的 DEEPSEEK-HARNESS.md</td></tr>
+<tr><td><b>TeleAgent</b></td><td>TeleAgent Desktop → 设置 → 工具 / MCP → 添加 MCP 服务器</td><td>支持 StreamableHTTP：端点 <code>https://rofilter.cn/mcp</code> + Bearer 令牌；或 stdio：命令 <code>npx</code>、参数 <code>-y rofilter</code>、环境变量 <code>ROFILTER_TOKEN</code></td></tr>
 </tbody></table>
 <div class="tip"><b>豆包/扣子专属提示：</b>扣子上传 npm 包报「插件包校验失败」时，优先用上面「本地命令 + tarball 直链」方式（不依赖公网 npm 源）；技能（Skill）方式则上传 <a href="/static/downloads/rofilter-mcp-skill-flat.zip" download>rofilter-mcp-skill-flat.zip</a>（根目录即 SKILL.md，兼容扣子解压规则）。</div>
 
-<h2>二、这 5 个工具能做什么</h2>
+<h2>二、这 6 个工具能做什么</h2>
 <table>
 <thead><tr><th>工具</th><th>能力</th><th>典型用途</th></tr></thead>
 <tbody>
 <tr><td><code>list_elements</code></td><td>按品牌、系列、关键词、适用 TDS 检索元件；默认前 30 条，支持 <code>offset</code>+<code>limit</code> 分页与 <code>all=true</code> 一次取全量</td><td>选型、找替代、按水质筛候选</td></tr>
 <tr><td><code>get_element</code></td><td>单支元件的完整参数与运行边界</td><td>核对最高温度、pH 范围、最大压差</td></tr>
 <tr><td><code>analyze_water</code></td><td>TDS、电导、渗透压、LSI/CCPP、盐类饱和度</td><td>判断能否直接进 RO、要不要软化或加阻垢剂</td></tr>
+<tr><td><code>analyze_scaling</code></td><td>结垢限定最大回收率（加/不加阻垢剂两档）、设计回收率处逐项饱和度、阻垢剂投加推荐、pH 调节增益</td><td>定回收率上限、判断要不要加酸或软化</td></tr>
 <tr><td><code>run_design</code></td><td>多段系统设计计算：压力、产水水质、能耗、逐段通量</td><td>方案核算、能耗对比、排列优化</td></tr>
 <tr><td><code>list_schemes</code></td><td>行业通用配置模板</td><td>没有排布思路时取起点</td></tr>
 </tbody></table>
@@ -85,7 +106,7 @@
 
 <div class="ask"><b>② 水质判定</b>这股水的 LSI 和结垢风险怎么样？Ca 40、Mg 20、Na 460、Cl 710、SO₄ 100、HCO₃ 150 mg/L，pH 7.5，25℃。需要软化还是加阻垢剂？</div>
 
-<div class="ask"><b>③ 设计核算</b>用 ESPA2-LD，30 支压力容器 × 6 支，回收率 75%，产水 100 m³/h，帮我算进水压力、产水 TDS、能耗和浓水饱和度，并判断配置是否合理。</div>
+<div class="ask"><b>③ 设计核算</b>用 Ovay OP5-10，30 支压力容器 × 6 支，回收率 75%，产水 100 m³/h，帮我算进水压力、产水 TDS、能耗和浓水饱和度，并判断配置是否合理。</div>
 
 <div class="ask"><b>④ 多品牌对比</b>同样的水质和工况，把海德能、杜邦、东丽各算一遍，用表格对比进水压力、单位能耗、平均通量和浓水 LSI，说明差在哪里。</div>
 
@@ -109,7 +130,7 @@
 <table>
 <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
 <tbody>
-<tr><td>客户端里看不到这 5 个工具</td><td>客户端不支持远程 HTTP MCP，或配置未生效</td><td>确认客户端版本；改完配置要完全重启；也可用 <code>?token=</code> 方式</td></tr>
+<tr><td>客户端里看不到这 6 个工具</td><td>客户端不支持远程 HTTP MCP，或配置未生效</td><td>确认客户端版本；改完配置要完全重启；也可用 <code>?token=</code> 方式</td></tr>
 <tr><td>401 / 403</td><td>令牌错误、已吊销，或头里少了 <code>Bearer </code></td><td>在「个人设置 → MCP 接入」重新生成并复制完整令牌</td></tr>
 <tr><td>429 或提示次数达上限</td><td>当日配额用尽</td><td>次日自然日重置；需要更多联系管理员</td></tr>
 <tr><td>提示令牌已绑定其他 IP</td><td>限次令牌只允许一个出口 IP</td><td>换网络/设备请重新生成，或让管理员改为不限次数</td></tr>
@@ -131,13 +152,14 @@
 <tr><td>包含内容</td><td><code>SKILL.md</code> 主流程；<code>references/water-quality.md</code> 水质与结垢判读；<code>references/design-tuning.md</code> 阈值与调参、基准算例；<code>references/access.md</code> 接入与排错</td></tr>
 <tr><td>安装方式</td><td>解压后把 <code>rofilter-design</code> 整个目录放入客户端的 skills 目录，重启客户端</td></tr>
 <tr><td>仍需令牌</td><td>技能只是“怎么用工具”的说明书，<b>不含令牌</b>；请用自己的账号生成令牌填入 MCP 配置</td></tr>
-<tr><td>版本</td><td>rev.3 · 2026-11-02（对应元件库 742 支 / 8 家厂商）；元件库或工具更新后会同步新版本</td></tr>
+<tr><td>版本</td><td>rev.5 · 2026-12-09（对应元件库 742 支 / 8 家厂商；元件库或工具更新后会同步新版本）</td></tr>
 <tr><td>两种布局</td><td><a href="/static/downloads/rofilter-mcp-skill.zip" download>标准包</a>（rofilter-design/SKILL.md，Claude Code 等）；<a href="/static/downloads/rofilter-mcp-skill-flat.zip" download>扁平包</a>（根目录即 SKILL.md，扣子/豆包技能导入用）</td></tr>
 </tbody></table>
 <div class="tip"><b>不支持技能包的客户端怎么办：</b>直接把上面第二节的示例问法发给 AI，效果一样——技能包的作用是把流程和阈值固化下来，不是必需项。</div>
 
-<h2>七、stdio 与 HTTP 配置速查</h2>
-<h3>stdio（Claude Desktop / Cursor / Windsurf / Qwen Code 等）</h3>
+<h2 class="config-title">七、配置指南（速查）</h2>
+<div class="config-guide">
+<h3>stdio（Claude Desktop / Cursor / Windsurf / Qwen Code / TeleAgent 等）</h3>
 <pre>{
   "mcpServers": {
     "rofilter": {
@@ -147,10 +169,11 @@
     }
   }
 }</pre>
-<h3>Streamable HTTP（任意支持 HTTP MCP 的客户端）</h3>
+<h3>Streamable HTTP（TeleAgent、任意支持 HTTP MCP 的客户端）</h3>
 <pre>端点:  https://rofilter.cn/mcp
 请求头: Authorization: Bearer rfmcp_你的令牌</pre>
 <p>只支持 SSE 的平台（阿里云百炼等）：<code>https://rofilter.cn/mcp/sse</code>，工具与计算结果完全相同。</p>
+</div>
 
 <h2>八、边界说明</h2>
 <p>接口返回的是设计初稿与方案对比依据，不构成带性能保证值的商务承诺。正式设计、投标与质保计算，请以各膜厂商最新样本、官方软件与合同约定为准。元件参数来源于公开技术资料与官方设计软件，可能随厂商版本调整。</p>
@@ -161,5 +184,7 @@
 <div class="beian-line"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><img src="/static/img/beian-icp.svg" alt="ICP备案图标" class="beian-ico beian-icp-ico">湘ICP备2026046279号-1</a><a class="beian-gongan" href="https://beian.mps.gov.cn/#/query/webSearch?code=43021102000428" target="_blank" rel="noreferrer"><img class="beian-ico" src="/static/img/beian-gongan.png" alt="公安备案图标">湘公网安备43021102000428号</a></div>
 </footer>
 </div>
+<footer class="doc-foot"><div class="doc-foot-in"><div class="doc-foot-links"><a href="/">首页</a><a href="/ro/">膜设计知识</a><a href="/brand/">膜品牌库</a><a href="/tools.html">工具库</a><a href="/static/docs/help.html">帮助文档</a><a href="/static/docs/mcp-guide.html">MCP 使用指南</a><a href="mailto:admin@rofilter.cn">联系我们</a></div><div class="doc-foot-note">ROFilter 反渗透膜系统设计助手 · 技术支持 admin@rofilter.cn<br>Copyright © 2026–2028 ROFilter. All Rights Reserved.<div class="beian-line"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><img src="/static/img/beian-icp.svg" alt="ICP备案图标" class="beian-ico">湘ICP备2026046279号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=43021102000428" target="_blank" rel="noreferrer"><img class="beian-ico" src="/static/img/beian-gongan.png" alt="公安备案图标">湘公网安备43021102000428号</a></div></div></div></footer>
+<script src="/static/js/langlink.js?v=2.0.0"></script>
 </body>
 </html>
