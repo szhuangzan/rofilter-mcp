@@ -61,7 +61,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/szhuangzan/rofilter-mcp.git",
-            "commit": "ce9a6c1c030f087c55eb5e41152819912028b62a"
+            "commit": "ce2a4b4dcad4694d58edd7eed16b3648f2feaaa0"
           }
         }
       ]
