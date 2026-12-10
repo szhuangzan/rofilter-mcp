@@ -56,8 +56,8 @@
       },
       "versions": [
         {
-          "version": "2.7.4",
-          "publishTimestamp": 1796810026,
+          "version": "2.7.5",
+          "publishTimestamp": 1796867789,
           "source": {
             "type": "git",
             "url": "https://github.com/szhuangzan/rofilter-mcp.git",

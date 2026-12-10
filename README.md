@@ -246,5 +246,3 @@ Zero dependencies (Node ≥18). Ships a shared trial token (1,000 `run_design` c
 # License
 
 MIT. See [LICENSE](LICENSE).
-
-> AI生成
